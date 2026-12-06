@@ -17,11 +17,11 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Jose Peon",
-  description: "AI Engineer - Portfolio",
+  description: "Designer and AI engineer. I design AI products and build them.",
   metadataBase: new URL('https://josepeon.co'),
   openGraph: {
     title: 'Jose Peon',
-    description: 'AI Engineer - Portfolio',
+    description: 'Designer and AI engineer. I design AI products and build them.',
     url: 'https://josepeon.co',
     siteName: 'Jose Peon',
     images: [
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
         url: '/og-image.png',
         width: 1200,
         height: 630,
-        alt: 'Jose Peon - AI Engineer',
+        alt: 'Jose Peon - Designer and AI Engineer',
       },
     ],
     type: 'website',
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Jose Peon',
-    description: 'AI Engineer - Portfolio',
+    description: 'Designer and AI engineer. I design AI products and build them.',
     images: ['/og-image.png'],
   },
 };

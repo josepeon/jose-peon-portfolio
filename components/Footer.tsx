@@ -62,7 +62,7 @@ export default function Footer({ isExiting }: { isExiting?: boolean }) {
         width: '100%',
         backgroundColor: '#000000',
         fontFamily: 'Helvetica, Arial, sans-serif',
-        fontSize: '22px',
+        fontSize: '16px',
         fontWeight: 400,
         color: 'white',
       }}
@@ -127,7 +127,7 @@ export default function Footer({ isExiting }: { isExiting?: boolean }) {
 
       {/* Right - Title (desktop) */}
       <div className="footer-right" style={{ textAlign: 'right' }}>
-        <span className="footer-text" style={{ visibility: 'hidden' }}>AI ENGINEER</span>
+        <span className="footer-text" style={{ visibility: 'hidden' }}>DESIGNER + AI ENGINEER</span>
       </div>
 
       {/* Mobile-only bottom rows: email centered, then name left / title right */}
@@ -143,7 +143,7 @@ export default function Footer({ isExiting }: { isExiting?: boolean }) {
         </a>
         <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: '6px' }}>
           <span className="footer-text" style={{ visibility: 'hidden' }}>JOSE PEON</span>
-          <span className="footer-text" style={{ visibility: 'hidden' }}>AI ENGINEER</span>
+          <span className="footer-text" style={{ visibility: 'hidden' }}>DESIGNER + AI ENGINEER</span>
         </div>
       </div>
     </footer>

@@ -170,9 +170,9 @@ a *, button *, input *, select *, textarea *, label *,
 
   /* Home page */
   .home-cursor-image { display: none !important; }
-  .project-title { font-size: 7vw !important; }
+  .project-title { font-size: 5.6vw !important; }
   .home-footer {
-    font-size: 16px !important;
+    font-size: 14px !important;
     padding: 14px 28px !important;
     display: flex !important;
     flex-direction: column !important;
@@ -237,7 +237,7 @@ a *, button *, input *, select *, textarea *, label *,
   /* Home page */
   .project-title { font-size: 5.7vw !important; margin-top: 8px !important; margin-bottom: 8px !important; }
   .home-footer {
-    font-size: 14px !important;
+    font-size: 13px !important;
     padding: 12px 20px !important;
     display: flex !important;
     flex-direction: column !important;
@@ -299,4 +299,22 @@ a *, button *, input *, select *, textarea *, label *,
   .home-footer > div { gap: 8px !important; }
 
   .finesse-title { font-size: 8vw !important; }
+}
+
+/* ===========================================
+   CASE STUDY (below the first screen)
+   =========================================== */
+.case-row { display: grid; grid-template-columns: 220px 1fr; gap: 40px; }
+.case-row-label { padding-top: 4px; }
+.case-row-body { max-width: 760px; }
+@media (max-width: 1024px) {
+  .case-study { padding: 80px 28px 100px !important; }
+  .case-row { grid-template-columns: 1fr; gap: 0; }
+  .case-title { font-size: 5vw !important; }
+  .case-grid { grid-template-columns: 1fr !important; }
+}
+@media (max-width: 768px) {
+  .case-study { padding: 64px 20px 80px !important; }
+  .case-title { font-size: 8vw !important; }
+  .case-figure { border-radius: 12px !important; }
 }

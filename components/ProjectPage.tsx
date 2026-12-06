@@ -10,6 +10,7 @@ import { SplitText } from 'gsap/SplitText';
 
 const SplineEmbed = dynamic(() => import('@/components/SplineEmbed'), { ssr: false });
 const TalkToJose = dynamic(() => import('@/components/TalkToJose'), { ssr: false });
+import CaseStudy from '@/components/CaseStudy';
 
 gsap.registerPlugin(SplitText);
 
@@ -40,7 +41,7 @@ export default function ProjectPage({ project }: ProjectPageProps) {
     const tl = gsap.timeline();
 
     // 1. Image/embed frame: scale up + fade in (reverse of exit animation)
-    if (imageRef.current && (project.embedUrl || project.splineScene)) {
+    if (imageRef.current && (project.embedUrl || project.embedVideo || project.splineScene)) {
       tl.fromTo(imageRef.current,
         { opacity: 0, scale: 0, transformOrigin: 'center center' },
         { opacity: 1, scale: 1, transformOrigin: 'center center', duration: 0.5, ease: 'power3.out' },
@@ -129,7 +130,7 @@ export default function ProjectPage({ project }: ProjectPageProps) {
         0.4
       );
     }
-  }, [project.embedUrl, project.splineScene]);
+  }, [project.embedUrl, project.embedVideo, project.splineScene]);
 
   // For non-Spline projects, run animation on mount
   useEffect(() => {
@@ -196,7 +197,7 @@ export default function ProjectPage({ project }: ProjectPageProps) {
     <div
       ref={containerRef}
       className="w-full h-screen relative project-page-container"
-      style={{ backgroundColor: '#000000', fontFamily: 'Helvetica, Arial, sans-serif', cursor: 'none', overflow: 'hidden' }}
+      style={{ backgroundColor: '#000000', fontFamily: 'Helvetica, Arial, sans-serif', cursor: 'none', overflowX: 'hidden', overflowY: project.caseStudy ? 'auto' : 'hidden' }}
     >
       {/* Top section: existing project layout */}
       <div className="h-screen w-full flex relative project-page-layout" style={{ flexShrink: 0 }}>
@@ -230,7 +231,7 @@ export default function ProjectPage({ project }: ProjectPageProps) {
         className="section-label animate-in text-white text-[16px] uppercase opacity-40 project-corner-br"
         style={{ position: 'absolute', bottom: '40px', right: '60px', visibility: 'hidden', zIndex: 10 }}
       >
-        JOSE PEON · AI ENGINEER
+        JOSE PEON · DESIGN + ENGINEERING
       </span>
 
       {/* Left side: Project image, Spline scene, or embed */}
@@ -265,7 +266,7 @@ export default function ProjectPage({ project }: ProjectPageProps) {
                   className="section-label animate-in text-white text-[13px] uppercase tracking-[0.15em] transition-opacity"
                   style={{ visibility: 'hidden', cursor: 'none', opacity: 0.4 }}
                   onMouseEnter={(e) => { e.currentTarget.style.opacity = '0.7'; }}
-                  onMouseLeave={(e) => { e.currentTarget.style.opacity = '1'; }}
+                  onMouseLeave={(e) => { e.currentTarget.style.opacity = '0.4'; }}
                 >
                   Open in new tab ↗
                 </a>
@@ -310,10 +311,51 @@ export default function ProjectPage({ project }: ProjectPageProps) {
                 className="section-label animate-in text-white text-[13px] uppercase tracking-[0.15em] transition-opacity"
                 style={{ visibility: 'hidden', cursor: 'none', opacity: 0.4 }}
                 onMouseEnter={(e) => { e.currentTarget.style.opacity = '0.7'; }}
-                onMouseLeave={(e) => { e.currentTarget.style.opacity = '1'; }}
+                onMouseLeave={(e) => { e.currentTarget.style.opacity = '0.4'; }}
               >
                 Open in new tab ↗
               </a>
+            </div>
+          </div>
+        ) : project.embedVideo ? (
+          <div>
+            <div
+              ref={imageRef}
+              className="rounded-[2vw] overflow-hidden relative project-media-frame"
+              style={{ width: '33.6vw', height: '40.3vw', willChange: 'transform, opacity', opacity: 0, transform: 'scale(0)', background: '#fff' }}
+            >
+              <video
+                src={project.embedVideo.src}
+                poster={project.embedVideo.poster}
+                className="w-full h-full object-cover"
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="auto"
+                aria-label={`${project.title} scroll-through`}
+              />
+            </div>
+            <div className="flex justify-between items-center" style={{ marginTop: '14px', paddingRight: '4px' }}>
+              <span
+                className="section-label animate-in text-white text-[12px] uppercase tracking-[0.15em] opacity-30"
+                style={{ visibility: 'hidden' }}
+              >
+                Live site recording
+              </span>
+              {project.liveUrl && (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="section-label animate-in text-white text-[13px] uppercase tracking-[0.15em] transition-opacity"
+                  style={{ visibility: 'hidden', cursor: 'none', opacity: 0.4 }}
+                  onMouseEnter={(e) => { e.currentTarget.style.opacity = '0.7'; }}
+                  onMouseLeave={(e) => { e.currentTarget.style.opacity = '0.4'; }}
+                >
+                  Open in new tab ↗
+                </a>
+              )}
             </div>
           </div>
         ) : project.sampleGifs && project.sampleGifs.length > 0 ? (
@@ -373,7 +415,7 @@ export default function ProjectPage({ project }: ProjectPageProps) {
           {project.topLeftText && project.topLeftText.filter(Boolean).length > 0 && (
             <div>
               <span className="section-label animate-in text-white text-[14px] uppercase tracking-[0.2em] opacity-40 block" style={{ marginBottom: '12px', visibility: 'hidden' }}>
-                APPROACH
+                ROLE
               </span>
               <p className="content-block animate-in text-white leading-relaxed" style={{ fontSize: '17px', opacity: 0.75, margin: 0, maxWidth: '560px', visibility: 'hidden' }}>
                 {project.topLeftText.filter(Boolean).join(' · ')}
@@ -401,8 +443,23 @@ export default function ProjectPage({ project }: ProjectPageProps) {
             </div>
           )}
 
+          {/* Jump to the long-form case study below the fold */}
+          {project.caseStudy && (
+            <button
+              type="button"
+              onClick={() => {
+                const target = containerRef.current?.querySelector('#case-study') as HTMLElement | null;
+                if (target && containerRef.current) containerRef.current.scrollTo({ top: target.offsetTop, behavior: 'smooth' });
+              }}
+              className="section-label animate-in text-white text-[14px] uppercase tracking-[0.15em] text-left"
+              style={{ visibility: 'hidden', cursor: 'none', opacity: 0.7, background: 'none', border: 'none', padding: 0, fontFamily: 'inherit' }}
+            >
+              Read the case study ↓
+            </button>
+          )}
+
           {/* Live demo link (for projects without embed/spline) */}
-          {project.liveUrl && !project.embedUrl && !project.splineScene && (
+          {project.liveUrl && !project.embedUrl && !project.embedVideo && !project.splineScene && (
             <a
               href={project.liveUrl}
               target="_blank"
@@ -424,7 +481,7 @@ export default function ProjectPage({ project }: ProjectPageProps) {
       )}
       </div>
 
-
+      {project.caseStudy && <CaseStudy data={project.caseStudy} title={project.title} />}
     </div>
   );
 }
