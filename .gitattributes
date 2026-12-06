@@ -7,3 +7,10 @@
 # does not resolve LFS pointers), matching cursor_1..10 already in history.
 public/images/cursors/*.jpg -filter -diff -merge
 public/images/cursors/*.png -filter -diff -merge
+
+# Live-site recordings shown in project embeds: plain blobs for the same
+# reason (Vercel serves LFS pointer text instead of the file).
+public/videos/nooon-website.mp4 -filter -diff -merge
+public/videos/nooon-website-poster.jpg -filter -diff -merge
+public/videos/badson-website.mp4 -filter -diff -merge
+public/videos/badson-website-poster.jpg -filter -diff -merge
