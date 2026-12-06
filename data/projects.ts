@@ -223,8 +223,8 @@ export const projects: Project[] = [
     id: '13',
     title: 'BADSON WEBSITE',
     description:
-      'badson.us, the store for Bad Son, an outerwear and denim label from Utah. Client work through OH: I did it end to end, from art direction and UX to a fully custom Shopify theme. Campaign-led home, collection archive, product pages, cart drawer and a live production tracker still in use. Delivered April 2026.',
-    technologies: ['Shopify', 'Liquid', 'JavaScript', 'CSS', 'Shopify CLI'],
+      'badson.us, the store for Bad Son, an outerwear and denim label from Utah. Client work through OH: I did it end to end, from art direction and UX to a fully custom Shopify theme built with AI coding agents under my spec. Campaign-led home, collection archive, product pages, cart drawer and a live production tracker the team runs. Delivered April 2026.',
+    technologies: ['Shopify', 'Liquid', 'JavaScript', 'CSS', 'Shopify CLI', 'Claude Code'],
     liveUrl: 'https://www.badson.us',
     embedVideo: { src: '/videos/badson-website.mp4', poster: '/videos/badson-website-poster.jpg' },
     handle: 'scene_17',
@@ -246,13 +246,14 @@ export const projects: Project[] = [
         'A Status page that turns production into a progress bar per item, from design to production to shipping, so customers check it instead of emailing.',
       ],
       engineering: [
-        'A fully custom Shopify theme, not a modified theme-store theme. It is still the store\'s main theme.',
+        'A fully custom Shopify theme, built with AI coding agents under my spec and review, not a modified theme-store theme. It is still the store\'s main theme.',
+        'Templates are built from editable sections, so the team swaps campaigns, grids and collections from the Shopify editor without touching code.',
         'Cart drawer with Shop Pay and PayPal express checkout, so buying never leaves the page until checkout.',
-        'Each Status entry carries a stage, a note, a date and a percentage, rendered as a progress bar.',
+        'Status entries are content the team edits themselves: each item has a stage, a note, a date and a percentage, rendered as a progress bar.',
       ],
       outcome: [
         'Live at badson.us since April 2026 and still running on this theme.',
-        'The Status page is still in active use; the latest updates are from December 2026.',
+        'The Bad Son team runs the store themselves: they change campaigns in the Shopify editor and keep the Status page current, with updates as recent as December 2026.',
         'OH\'s first paid client website.',
       ],
       images: [
