@@ -227,7 +227,7 @@ export const projects: Project[] = [
     technologies: ['Shopify', 'Liquid', 'JavaScript', 'CSS', 'Shopify CLI'],
     liveUrl: 'https://www.badson.us',
     embedVideo: { src: '/videos/badson-website.mp4', poster: '/videos/badson-website-poster.jpg' },
-    handle: 'scene_15',
+    handle: 'scene_17',
     topLeftText: ['ART DIRECTION', 'WEB + UX DESIGN', 'SHOPIFY THEME', 'FRONTEND'],
     bottomLeftText: 'BADSON WEBSITE',
     year: '2026',
