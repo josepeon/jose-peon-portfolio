@@ -134,6 +134,55 @@ export const projects: Project[] = [
     },
   },
   {
+    id: '14',
+    title: 'FINESSE APP',
+    description:
+      "FINESSE's iOS app, where customers design their own clothes with AI and the community votes on what gets made. I designed the Create tab and the whole design-your-own flow, the Vote tab, and everything in Profile. The screens shown are the app as it is live today; the team has redesigned these flows since.",
+    technologies: ['iOS', 'Figma', 'Generative AI'],
+    sampleGifs: [
+      { src: '/images/finesse/fin-1.webp', label: 'Create' },
+      { src: '/images/finesse/fin-2.webp', label: 'Prompt' },
+      { src: '/images/finesse/fin-3.webp', label: 'Generating' },
+      { src: '/images/finesse/fin-4.webp', label: 'Result' },
+      { src: '/images/finesse/fin-5.webp', label: 'Vote' },
+      { src: '/images/finesse/fin-6.webp', label: 'Profile' },
+    ],
+    handle: 'scene_18',
+    topLeftText: ['PRODUCT DESIGN', 'AI CREATION FLOW', 'COMMUNITY VOTING', 'CREATOR PROFILES'],
+    bottomLeftText: 'FINESSE APP',
+    year: '2026',
+    created: 'Mar 2026',
+    slug: 'finesse-app',
+    caseStudy: {
+      problem:
+        'FINESSE makes the clothes its community asks for. Every week the most-liked customer design wins $100 and goes into production, and its creator earns 10% of profits. That only works if designing a garment feels easy and exciting to someone who has never designed anything, and if voting and profiles give people a reason to come back.',
+      role:
+        "Product design for the customer side of the app: the Create tab and the full flow for customers creating their own clothes, the Vote tab, and everything in Profile. I also worked on the engineering that turns a customer's design into something the factory can make.",
+      design: [
+        'Start from words, not tools. A blank prompt or a suggestion card is all it takes: the customer describes the piece the way they would to a friend.',
+        'The generation is the moment. In my version it played out as a reveal: the whole experience built up to the outfit arriving, so making something felt exciting instead of like waiting on a loading bar.',
+        'Every result has a next step: edit the description to try a variation, start over, or post it for the vote.',
+        "Vote: posted designs fill a full-screen feed to like, comment on and share, and Explore ranks the week's top designs and creators, so the vote that decides production happens in the open.",
+        "Profile: followers, a design count, and every design sortable by newest or most liked, so a creator's best work leads. Wallet, votes, wishlist and order history live in the same place.",
+      ],
+      engineering: [
+        "A generated design is the start of production, not the end. I worked on the pipeline that turns a customer's design into patterns and spec sheets and packages it for the factory, so it can be made and shipped.",
+        'Applied AI across the business beyond the app, including a sample-room tracker where an LLM matched about 3,000 item photos to their descriptions at about 95% accuracy.',
+      ],
+      outcome: [
+        'Create, Vote and Profile are the core of the FINESSE iOS app.',
+        "The community is active on it: the week's top creator has 569 designs and 155 followers, and top designs draw close to 100 likes and their own comment threads.",
+        'The screens here are the app as it is live today. The team has redesigned these flows since I worked on them.',
+      ],
+      images: [
+        { src: '/images/case/fin-create-flow.webp', alt: 'FINESSE Create flow: prompt, generating, generated two-piece set', caption: 'Create: describe it, watch it generate, then edit, start over or post' },
+        { src: '/images/case/fin-vote.webp', alt: 'FINESSE Vote tab: For You feed, Explore ranking and comments', caption: 'Vote: the feed, the weekly ranking and the conversation around a design' },
+        { src: '/images/case/fin-profile.webp', alt: 'FINESSE creator profiles sorted by most liked', caption: 'Profile: top creators, sorted by most liked' },
+        { src: '/images/case/fin-loop.webp', alt: 'FINESSE create home, similar styles and product remix', caption: 'The loop back to the store: similar styles and remixing a product' },
+      ],
+    },
+  },
+  {
     id: '2',
     title: 'NOOON SHOWROOM',
     description:
