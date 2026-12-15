@@ -113,7 +113,7 @@ const html = `<!doctype html>
           <li>Prepare the factory package for each drop and work backward from the factory's order deadline to schedule sampling.</li>
           <li>Built the production system: tech pack and BOM templates, a QC inspection checklist with defect tolerances, and a supplier list with backup sources.</li>
           <li>Developed the Double Hood Hoodie, produced at $60 per unit and sold at $180. It is about 30% of all-time revenue.</li>
-          <li>Product work with Converse (Stay Still, nine one-of-one pairs, 2026) and Zellerfeld (3D-printed footwear). Debuted at NYFW in Sept 2024. Press in Complex, Highsnobiety, Office, and Metal.</li>
+          <li>Stay Still (2026), a NOOON project built on Converse icons: nine one-of-one pairs. 3D-printed footwear with Zellerfeld. Debuted at NYFW in Sept 2024. Press in Complex, Highsnobiety, Office, and Metal.</li>
         </ul>
       </div>
       <div>
@@ -166,8 +166,8 @@ const html = `<!doctype html>
         <p>Modular construction, technical fabrics, NFC in the garments, and fully 3D-printed footwear made custom-fit from phone scans.</p>
       </div>
       <div>
-        <div class="row"><span class="name">Stay Still</span><span class="tech">NOOON with Converse · 2026</span></div>
-        <p>Nine one-of-one pairs across three Converse models, designed and hand-built in house, then a 2-day product and editorial shoot with an 8-person crew. Released Nov 2026 with Converse's sign-off.</p>
+        <div class="row"><span class="name">Stay Still</span><span class="tech">NOOON · 2026</span></div>
+        <p>A NOOON project built on Converse icons: nine one-of-one pairs across three models, designed and hand-built in house, then a 2-day product and editorial shoot with an 8-person crew. Released Nov 2026.</p>
       </div>
     </div>
   </section>

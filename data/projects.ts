@@ -137,7 +137,7 @@ export const projects: Project[] = [
     id: '14',
     title: 'FINESSE APP',
     description:
-      "FINESSE's iOS app, where customers design their own clothes with AI and the community votes on what gets made. I designed the Create tab and the whole design-your-own flow, the Vote tab, and everything in Profile. The screens shown are the app as it is live today; the team has redesigned these flows since.",
+      "FINESSE's iOS app, where customers design clothes with AI and the community votes on what gets made. I designed Create, Vote and Profile around three decisions: start from words, make the result a reveal, and give every result a clear next step. The screens shown are today's app; the team has redesigned these flows since.",
     technologies: ['iOS', 'Figma', 'Generative AI'],
     sampleGifs: [
       { src: '/images/finesse/fin-1.webp', label: 'Create' },
@@ -167,7 +167,7 @@ export const projects: Project[] = [
       ],
       engineering: [
         "A generated design is the start of production, not the end. I worked on the pipeline that turns a customer's design into patterns and spec sheets and packages it for the factory, so it can be made and shipped.",
-        'Applied AI across the business beyond the app, including a sample-room tracker where an LLM matched about 3,000 item photos to their descriptions at about 95% accuracy.',
+        'Applied AI across the business beyond the app, including a sample-room tracker where an LLM matched about 4,000 item photos to their descriptions at about 98% accuracy.',
       ],
       outcome: [
         'Create, Vote and Profile are the core of the FINESSE iOS app.',

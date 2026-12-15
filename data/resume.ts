@@ -79,7 +79,7 @@ export const resume = {
       location: 'New York, NY · Hybrid',
       highlights: [
         'Returned to build the company’s applied-AI layer, from model selection through product integration, and to lead brand and visual direction across web, mobile and physical surfaces.',
-        'Built an AI inventory tool for about 3,000 items: an LLM wrote every item’s description and matched staff photos to the right item at about 95% accuracy. Built the engineering that connects a generative design pipeline, from a customer’s AI-made design to production-ready files.',
+        'Built an AI inventory tool for about 4,000 items: an LLM wrote every item’s description and matched staff photos to the right item at about 98% accuracy. Built the engineering that connects a generative design pipeline, from a customer’s AI-made design to production-ready files.',
       ],
     },
     {

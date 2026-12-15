@@ -14,3 +14,6 @@ public/videos/nooon-website.mp4 -filter -diff -merge
 public/videos/nooon-website-poster.jpg -filter -diff -merge
 public/videos/badson-website.mp4 -filter -diff -merge
 public/videos/badson-website-poster.jpg -filter -diff -merge
+
+# Share image: plain blob, or link previews get pointer text.
+public/og-image.png -filter -diff -merge
