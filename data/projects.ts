@@ -93,6 +93,50 @@ export const projects: Project[] = [
     },
   },
   {
+    id: '15',
+    title: 'HANDS OFF',
+    description:
+      'Voice browsing for nooon.online. You talk, the NOOON representative answers out loud, and the screen shows what you asked for: pieces, on-model looks, campaigns, size and fit, store policies. I designed the room, the sound and the conversation, and built it on the Representative\'s agent. Replies start in under a second.',
+    technologies: ['JavaScript', 'Web Audio', 'Python', 'FastAPI', 'Groq', 'ElevenLabs', 'MediaPipe', 'Shopify Admin API', 'Railway'],
+    handle: 'scene_19',
+    topLeftText: ['VOICE UX', 'INTERACTION + SOUND DESIGN', 'AGENT ENGINEERING', 'EYE TRACKING', 'EVALS'],
+    bottomLeftText: 'HANDS OFF',
+    year: '2026',
+    created: 'Dec 2026',
+    slug: 'hands-off',
+    caseStudy: {
+      problem:
+        'Online stores are built for scrolling and tapping. NOOON wanted a way to shop by asking: say what you want and see it, the way you would in a showroom with someone who knows every piece. The hard parts were making it feel like a conversation instead of voice commands, and never letting the AI show or say something that is not true.',
+      role:
+        "Design and build: the room, the interaction and sound design, the voice layer on top of the NOOON Representative's agent, the in-browser experience, and the evals and browser tests.",
+      design: [
+        'The screen answers, the voice explains. Ask for the hoodies and the grid appears; ask about the first one and it opens. Lists, product detail, on-model looks, campaigns, size and fit, and store policies each have their own layout.',
+        'A quiet room instead of a chat window: mineral white with slow, blurred shadows, one presence that speaks, and the words captioned as they are said.',
+        'Talking over it works like talking to a person. Your voice lowers the representative at once and stops it in about half a second; a cough or a knock does not.',
+        'Sound is designed, not added: the voice comes from where the presence sits, a soft glass tone marks the piece being talked about, and a score plays underneath and dips when it speaks.',
+        'A spoken tutorial on the first visit, "continue on my phone" through a QR code that carries the conversation over, and a kiosk mode for the showroom.',
+        'Vision, opt-in: choose a piece by looking at it. Eye tracking runs on the device and never uploads a frame.',
+      ],
+      engineering: [
+        'The model never writes what is on screen. It names pieces or a campaign; the server looks them up in the live Shopify catalog and builds the screen itself, so prices, sizes and sold-out state are always real.',
+        'Guards around the model: a piece shows only if its name matches the catalog, headings only if their words come from the catalog, and a grid of one garment holds only that garment.',
+        'Speed: the screen updates before the words, and the answer is prepared from a draft of what you said while the browser finishes hearing it. Replies start 0.4 to 1.1 seconds after you stop talking.',
+        "Barge-in built on OH's own audio library, which compares the microphone with what the page is playing, so it hears a person over its own voice.",
+        '36 voice scenarios, each run three times (108 of 108 on the latest run), plus browser tests in Chrome with a fake microphone and camera.',
+      ],
+      outcome: [
+        'In testing on nooon.online since December 19, 2026.',
+        'Built on the same agent as the NOOON Representative, so text and voice share one set of rules and one source of truth.',
+      ],
+      images: [
+        { src: '/images/case/ho-grid.webp', alt: 'HANDS OFF showing two hoodies after a spoken request', caption: '"Show me the hoodies": the grid appears and the representative answers out loud' },
+        { src: '/images/case/ho-detail.webp', alt: 'HANDS OFF product detail for the Double Hood Hoodie', caption: '"Tell me about the first one": detail from the live catalog' },
+        { src: '/images/case/ho-size.webp', alt: 'HANDS OFF size and fit card for the Embossed Hoodie', caption: 'Size and fit, from the public product description only' },
+        { src: '/images/case/ho-room.webp', alt: 'The HANDS OFF room with the representative waiting', caption: 'The room, before the first question' },
+      ],
+    },
+  },
+  {
     id: '11',
     title: 'OH DIRECTORY',
     description:
